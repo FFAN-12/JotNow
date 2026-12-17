@@ -1,0 +1,33 @@
+{
+  "name": "jotnow-desktop",
+  "version": "1.0.0",
+  "description": "JotNow (随时随记) - 轻量化离线待办软件 桌面版",
+  "main": "main.js",
+  "author": "FFAN-12",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.ffan12.jotnow",
+    "productName": "JotNow",
+    "artifactName": "JotNow-${version}-${os}-${arch}.${ext}",
+    "files": ["main.js", "index.html", "app.js", "styles.css"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": { "target": "dmg", "category": "public.app-category.productivity" },
+    "linux": { "target": "AppImage", "category": "Utility" }
+  }
+}
